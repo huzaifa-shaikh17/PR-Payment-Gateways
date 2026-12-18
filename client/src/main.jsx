@@ -1,0 +1,2 @@
+import React from'react';import{createRoot}from'react-dom/client';import{BrowserRouter}from'react-router-dom';import'bootstrap/dist/css/bootstrap.min.css';import'./style.css';import{AuthProvider}from'./context/AuthContext';import{ConfigProvider}from'./context/ConfigContext';import{CartProvider}from'./context/CartContext';import App from'./App';
+createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><AuthProvider><ConfigProvider><CartProvider><App/></CartProvider></ConfigProvider></AuthProvider></BrowserRouter></React.StrictMode>);

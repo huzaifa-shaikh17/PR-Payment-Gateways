@@ -1,0 +1,2 @@
+const BASE=import.meta.env.VITE_API_URL||'/api';
+export async function api(path,{token:_sessionMarker,...options}={}){const res=await fetch(`${BASE}${path}`,{...options,credentials:'include',headers:{'Content-Type':'application/json',...(options.headers||{})}});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||data.message||'Request failed.');return data;}

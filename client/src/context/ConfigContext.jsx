@@ -1,0 +1,1 @@
+import{createContext,useContext,useEffect,useState}from'react';import{api}from'../api/client';const C=createContext({});export function ConfigProvider({children}){const[config,setConfig]=useState({mode:'sandbox'});useEffect(()=>{api('/config').then(setConfig).catch(()=>{})},[]);return <C.Provider value={config}>{children}</C.Provider>}export const useConfig=()=>useContext(C);
